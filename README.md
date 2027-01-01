@@ -1,58 +1,28 @@
-# Facial Expression Classification
+# Facial expression classification
 
-A Google Colab notebook for training and evaluating a convolutional neural network on a folder-based facial-expression image dataset. The notebook keeps the dataset's test split untouched during training, reports held-out results, and includes a single-image prediction demo.
+[Open project2.ipynb](project2.ipynb) in Jupyter or Colab. This notebook trains a CNN on labeled face crops. It predicts a dataset category. Facial appearance cannot establish how a person feels.
 
-## Features
+## Run
 
-- Upload a ZIP dataset from Colab with separate `train/` and `test/` folders.
-- Validate and load class-organized grayscale face images at 48 × 48 pixels.
-- Create a stratified validation split from the training folder while reserving the test folder for final evaluation.
-- Train a CNN with light data augmentation, early stopping, and learning-rate reduction.
-- Plot training curves and a class confusion matrix, and print precision, recall, and F1 results.
-- Upload one image, detect the largest face with OpenCV's Haar cascade, and show class probabilities.
-- Try an optional music-style preference demo based only on a worker's explicit selection. It can be changed or cleared and does not autoplay or save the choice.
-- Save the trained model in Keras `.keras` format.
+Use Python 3.13 with a fresh environment and launch Jupyter from this folder.
 
-## Dataset layout
-
-The uploaded ZIP should contain this structure. An optional enclosing folder is supported.
-
-```text
-expression/
-├── train/
-│   ├── angry/
-│   ├── happy/
-│   └── ...
-└── test/
-    ├── angry/
-    ├── happy/
-    └── ...
+```sh
+python -m pip install tensorflow==2.20.0 opencv-python numpy scikit-learn matplotlib seaborn ipywidgets jupyterlab
+python -m jupyter lab
 ```
 
-Each class folder contains image files. Training class folders define the label set. Matching folders should exist in the test split.
+1. Place a trusted `expression.zip` beside the notebook or set `ARCHIVE`. Colab prompts for a ZIP if the file is missing. Hosted uploads send files to the runtime. Use a local kernel for private data.
+2. Include `train/<class>/image.png` and `test/<class>/image.png` under one common root. Supply two or more matching classes, at least five unique training crops per class and one test crop each. Use separate people across splits when possible.
+3. Run the cells in order. The loader reads images in memory, skips identical resized crops within a class and split, and rejects duplicates across labels or splits. Remove conflicting copies at the source. Similar photos and repeat subjects can still leak across splits.
+4. Review class counts, validation curves, held-out macro F1, individual class errors and the confusion matrix. Only training images contribute to class weights and the stratified validation split. Reserve the test set for final reporting.
+5. Keep both files in the printed `expression-*` directory. Download them before ending a Colab runtime. The notebook reloads `model.keras` and checks prediction parity. Use `metadata.json` for ordered labels, scores and input settings. Feed grayscale batches shaped (N, 48, 48, 1) in the 0–255 range. Scaling happens inside the model.
 
-## Run in Google Colab
+## Optional demos
 
-1. Open [project2.ipynb](project2.ipynb) in Google Colab.
-2. Run the notebook from the first cell onward.
-3. Upload the ZIP when prompted.
-4. Review training and validation curves, then the final held-out test report.
-5. Upload a face image in the prediction section.
-6. Download `/content/facial_expression_model.keras` from the Colab file browser if you want to keep the model.
+Set IMAGE to a consented local picture before running the image cell. OpenCV requires one detected face. The demo returns “Not sure” below a provisional 0.60 score. Scores are uncalibrated. Select a threshold on validation data before real use. Clear sensitive outputs before saving or sharing.
 
-TensorFlow and the other dependencies are available in a standard Colab runtime. For local use, install TensorFlow, OpenCV, scikit-learn, Matplotlib, NumPy, and Seaborn.
+Run the music widget cell alone to choose or clear a style preference without a dataset or camera. It suggests styles only. It has no playback, tracking or manager reporting. Notebook environments may persist outputs or widget state. Keep participation voluntary and avoid using predictions for employment decisions.
 
-## Workplace use and privacy
+## Verification and limits
 
-The music demo is a preference prototype. Workers choose their own option, can skip or clear it, and participation should remain optional. The notebook does not use facial-expression predictions to choose music, store selections, or play tracks. It does not upload camera images to a service. Any real music playback should use a licensed catalogue, clear opt-in, and a privacy review.
-
-Do not expose individual expression predictions or music choices to managers or use them for performance, attendance, or other employment decisions. Offer a non-camera option. Before any workplace pilot, evaluate the model on representative, consented data across relevant conditions and groups, and report per-group sample counts and errors. Dataset test metrics alone do not establish reliable or fair performance in a workplace.
-
-## Interpretation and limitations
-
-The output is a prediction of a facial-expression class learned from the dataset. It does not determine a person's internal emotional state. Predictions can be unreliable for faces, poses, lighting, demographics, or expressions underrepresented in the training data. Haar-cascade detection may miss faces or select the wrong region. Check class-level metrics and examples before relying on the model.
-
-## Project files
-
-- `project2.ipynb` contains data loading, training, evaluation, image prediction, and model export.
-- `README.md` provides dataset and run instructions.
+A one-epoch smoke run with 30 synthetic images exercised training, evaluation, export and reload, duplicate rejection, blank-image handling and widget callbacks. Synthetic results carry no evidence of real-world accuracy. Before a pilot, evaluate on independent consented examples across lighting, pose and relevant groups. Record sample counts, missed faces, error rates and abstentions. Do not infer demographic labels from photos.
