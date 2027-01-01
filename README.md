@@ -10,6 +10,7 @@ A Google Colab notebook for training and evaluating a convolutional neural netwo
 - Train a CNN with light data augmentation, early stopping, and learning-rate reduction.
 - Plot training curves and a class confusion matrix, and print precision, recall, and F1 results.
 - Upload one image, detect the largest face with OpenCV's Haar cascade, and show class probabilities.
+- Try an optional music-style preference demo based only on a worker's explicit selection. It can be changed or cleared and does not autoplay or save the choice.
 - Save the trained model in Keras `.keras` format.
 
 ## Dataset layout
@@ -40,6 +41,12 @@ Each class folder contains image files. Training class folders define the label 
 6. Download `/content/facial_expression_model.keras` from the Colab file browser if you want to keep the model.
 
 TensorFlow and the other dependencies are available in a standard Colab runtime. For local use, install TensorFlow, OpenCV, scikit-learn, Matplotlib, NumPy, and Seaborn.
+
+## Workplace use and privacy
+
+The music demo is a preference prototype. Workers choose their own option, can skip or clear it, and participation should remain optional. The notebook does not use facial-expression predictions to choose music, store selections, or play tracks. It does not upload camera images to a service. Any real music playback should use a licensed catalogue, clear opt-in, and a privacy review.
+
+Do not expose individual expression predictions or music choices to managers or use them for performance, attendance, or other employment decisions. Offer a non-camera option. Before any workplace pilot, evaluate the model on representative, consented data across relevant conditions and groups, and report per-group sample counts and errors. Dataset test metrics alone do not establish reliable or fair performance in a workplace.
 
 ## Interpretation and limitations
 
